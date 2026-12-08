@@ -40,8 +40,9 @@ public class WebFluxSecurityConfig {
     @Value("${spring.security.oauth2.resourceserver.jwt.audiences:}")
     private List<String> audiences = List.of();
 
+    // Exact origins only, comma separated: the web app plus the mobile app's WebView origins.
     @Value("${cors.allowed.origin}")
-    private String corsAllowedOrigin;
+    private List<String> corsAllowedOrigins;
 
     /**
      * The management port's own chain: GET on the scrape and the two probe groups, nothing else.
@@ -153,7 +154,7 @@ public class WebFluxSecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(corsAllowedOrigin));
+        config.setAllowedOrigins(corsAllowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
