@@ -155,7 +155,7 @@ OAuth2TokenValidator<Jwt> validator = new DelegatingOAuth2TokenValidator<>(
 
 ### CORS
 
-Une seule origine autorisée, injectée par l'environnement (`CORS_ALLOWED_ORIGIN`), avec `allowCredentials(true)`. Pas de joker.
+Origines autorisées injectées par l'environnement (`CORS_ALLOWED_ORIGIN`, séparées par des virgules : le web et l'app mobile `capacitor://localhost` sur iOS, `https://localhost` sur Android), avec `allowCredentials(true)`. Origines exactes, pas de joker.
 
 ### OpenAPI
 
@@ -196,7 +196,7 @@ et `/rsocket`.
 | `CHAT_API_URL` | URL interne de wely-chat |
 | `CHAT_RSOCKET_URL` | URL WebSocket de wely-chat (`ws://…`) |
 | `EVENTS_API_URL` | URL interne de wely-events |
-| `CORS_ALLOWED_ORIGIN` | Origine autorisée (défaut : `https://web.welylabs.app`) |
+| `CORS_ALLOWED_ORIGIN` | Origines autorisées, séparées par des virgules (défaut : `https://web.welylabs.app`) |
 | `OIDC_ISSUER_URI` | Issuer Auth0 (`https://<tenant>/`, slash final) |
 | `OIDC_JWK_SET_URI` | JWKS Auth0 (`https://<tenant>/.well-known/jwks.json`) |
 | `REDIS_HOST` / `REDIS_PORT` | Compteurs de quota (défaut : `localhost:6379`) |

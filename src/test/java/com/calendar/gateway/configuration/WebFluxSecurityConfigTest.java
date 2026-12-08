@@ -179,7 +179,7 @@ class WebFluxSecurityConfigTest {
         org.springframework.web.server.ServerWebExchange exchange = org.springframework.mock.web.server.MockServerWebExchange
                 .from(org.springframework.mock.http.server.reactive.MockServerHttpRequest.get("/").build());
         org.springframework.web.cors.CorsConfiguration config = source.getCorsConfiguration(exchange);
-        assertThat(config.getAllowedOrigins()).contains("http://localhost:4200");
+        assertThat(config.getAllowedOrigins()).containsExactly("http://localhost:4200", "capacitor://localhost");
     }
 
     @Test
